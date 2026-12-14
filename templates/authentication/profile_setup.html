@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Set up your profile - CareNest{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+{% block bodyclass %}auth{% endblock %}
+{% block body %}
+<div class="auth-card wide">
+  <div class="auth-logo"><img src="{% static 'logo/logo-mark.png' %}" alt="CareNest logo"><span class="logo-word">Care<b>Nest</b></span><small>Family care, organized.</small></div>
+  <h1 style="text-align:center">Set up your profile</h1>
+  <p class="sub" style="text-align:center">Tell us a little about you. +91 {{ mobile }}</p>
+  <form id="setupForm" novalidate>
+    <div class="field"><label for="full_name">Full Name</label><input class="input" id="full_name" name="full_name" placeholder="e.g. Rohit Kumar"></div>
+    <div class="grid-2">
+      <div class="field"><label for="dob">Date of Birth</label><input class="input" type="date" id="dob" name="dob"></div>
+      <div class="field"><label for="gender">Gender</label><select class="input" id="gender" name="gender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select></div>
+    </div>
+    <div class="field"><label>Profile Photo (optional)</label>
+      <div class="photo-pick"><img id="prev" src="{% static 'logo/logo-mark.png' %}" alt=""><input type="file" id="photo" name="photo" accept="image/png,image/jpeg,image/webp"></div></div>
+    <div class="field"><label>User Role</label>
+      <div class="roles">
+        <div><input type="radio" name="role" id="r1" value="admin"><label for="r1">Family Head / Admin</label></div>
+        <div><input type="radio" name="role" id="r2" value="patient"><label for="r2">Patient</label></div>
+        <div><input type="radio" name="role" id="r3" value="caregiver"><label for="r3">Family Member / Caregiver</label></div>
+      </div></div>
+    <div class="form-error" id="err" role="alert"></div>
+    <button class="btn btn-primary btn-lg" id="saveBtn" style="width:100%" type="submit">Continue</button>
+  </form>
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'js/profile_setup.js' %}"></script>{% endblock %}

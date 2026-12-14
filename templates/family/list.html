@@ -1,0 +1,37 @@
+{% extends "app_base.html" %}
+{% load static %}
+{% block pagecss %}<link rel="stylesheet" href="{% static 'css/family.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Family Members</h1><p>People who share this family's care.</p></div>
+  {% if can_manage %}<button class="btn btn-primary" id="addBtn"><i data-lucide="user-plus"></i>Add family member</button>{% endif %}</div>
+<div class="fam-grid">
+{% for m in members %}
+  <div class="card fam" data-id="{{ m.id }}" data-name="{{ m.name }}" data-rel="{{ m.relationship }}" data-mobile="{{ m.mobile }}" data-dob="{{ m.dob|date:'Y-m-d' }}" data-gender="{{ m.gender }}" data-role="{{ m.role }}">
+    <div class="fam-top">{% if m.photo %}<img class="avatar big" src="{{ m.photo.url }}" alt="">{% else %}<span class="avatar big">{{ m.name|slice:":1" }}</span>{% endif %}
+      <div><h3>{{ m.name }}</h3><small>{{ m.relationship }}</small></div></div>
+    <dl><dt>Role</dt><dd>{{ m.get_role_display }}</dd><dt>Mobile</dt><dd>{{ m.masked_mobile }}</dd>
+      <dt>Date of birth</dt><dd>{{ m.dob|date:"d M Y"|default:"—" }}</dd><dt>Gender</dt><dd>{{ m.get_gender_display|default:"—" }}</dd>
+      <dt>Invitation</dt><dd><span class="pill {% if m.invitation_status == 'pending' %}pill-amber{% else %}pill-green{% endif %}">{% if m.invitation_status == 'self' %}Owner{% else %}{{ m.get_invitation_status_display }}{% endif %}</span></dd></dl>
+    {% if can_manage %}<div class="fam-actions"><button class="btn btn-ghost btn-sm" data-edit><i data-lucide="pencil"></i>Edit</button>
+      {% if m.user_id != family.head_id %}<button class="btn btn-ghost btn-sm" data-del style="color:var(--red-dark)"><i data-lucide="trash-2"></i>Remove</button>{% endif %}</div>{% endif %}
+  </div>
+{% empty %}<div class="card empty"><i data-lucide="users"></i><p>No family members yet.</p></div>{% endfor %}
+</div>
+
+{% if can_manage %}
+<div class="modal-back" id="memModal"><form class="modal" id="memForm" novalidate>
+  <h3 id="memTitle">Add family member</h3>
+  <input type="hidden" id="memId">
+  <div class="field"><label for="m_name">Full name</label><input class="input" id="m_name" name="name"></div>
+  <div class="grid-2"><div class="field"><label for="m_rel">Relationship</label><input class="input" id="m_rel" name="relationship" placeholder="Father, Mother, Son…"></div>
+    <div class="field"><label for="m_mobile">Mobile number</label><input class="input" id="m_mobile" name="mobile" inputmode="numeric" maxlength="10"></div></div>
+  <div class="grid-2"><div class="field"><label for="m_dob">Date of birth</label><input class="input" type="date" id="m_dob" name="dob"></div>
+    <div class="field"><label for="m_gender">Gender</label><select class="input" id="m_gender" name="gender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select></div></div>
+  <div class="grid-2"><div class="field"><label for="m_role">Role</label><select class="input" id="m_role" name="role"><option value="patient">Patient</option><option value="caregiver">Family Member / Caregiver</option><option value="admin">Family Head / Admin</option></select></div>
+    <div class="field"><label for="m_photo">Profile photo</label><input class="input" type="file" id="m_photo" name="photo" accept="image/png,image/jpeg,image/webp"></div></div>
+  <div class="form-error" id="memErr" role="alert"></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="memModal">Cancel</button><button class="btn btn-primary" id="memSave" type="submit">Save member</button></div>
+</form></div>
+{% endif %}
+{% endblock %}
+{% block js %}<script src="{% static 'js/family.js' %}"></script>{% endblock %}

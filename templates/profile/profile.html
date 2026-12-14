@@ -1,0 +1,20 @@
+{% extends "app_base.html" %}
+{% load static %}
+{% block pagecss %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My Profile</h1><p>Your details are private to your family.</p></div></div>
+<div class="prof">
+  <div class="card center">{% if profile.photo %}<img class="avatar huge" src="{{ profile.photo.url }}" alt="">{% else %}<span class="avatar huge">{{ profile.full_name|slice:":1" }}</span>{% endif %}
+    <h3>{{ profile.full_name }}</h3><p class="muted">{{ profile.role_label }}</p><p class="muted">{{ profile.masked_mobile }}</p><p class="muted">Family: {{ family.name }}</p></div>
+  <form class="card" id="profForm" novalidate>
+    <h3>Edit details</h3>
+    <div class="field"><label for="full_name">Full name</label><input class="input" id="full_name" name="full_name" value="{{ profile.full_name }}"></div>
+    <div class="grid-2"><div class="field"><label for="dob">Date of birth</label><input class="input" type="date" id="dob" name="dob" value="{{ profile.dob|date:'Y-m-d' }}"></div>
+      <div class="field"><label for="gender">Gender</label><select class="input" id="gender" name="gender"><option value="male" {% if profile.gender == 'male' %}selected{% endif %}>Male</option><option value="female" {% if profile.gender == 'female' %}selected{% endif %}>Female</option><option value="other" {% if profile.gender == 'other' %}selected{% endif %}>Other</option></select></div></div>
+    <div class="field"><label for="photo">Profile photo</label><input class="input" type="file" id="photo" name="photo" accept="image/png,image/jpeg,image/webp"></div>
+    <div class="form-error" id="err" role="alert"></div>
+    <button class="btn btn-primary" id="saveBtn" type="submit">Save changes</button>
+  </form>
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'js/profile.js' %}"></script>{% endblock %}

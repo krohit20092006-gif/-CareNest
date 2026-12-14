@@ -1,0 +1,7 @@
+{% extends "app_base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Reports</h1><p>Weekly and monthly compliance for each person.</p></div><button class="btn btn-ghost" onclick="window.print()"><i data-lucide="printer"></i>Print report</button></div>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>Patient</th><th>Week: taken / due</th><th>Week compliance</th><th>Month: taken / due</th><th>Month compliance</th><th>Month missed</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.patient.name }}</b></td><td>{{ r.week.taken }} / {{ r.week.due }}</td><td><span class="pill pill-green">{{ r.week.compliance }}%</span></td><td>{{ r.month.taken }} / {{ r.month.due }}</td><td><span class="pill pill-green">{{ r.month.compliance }}%</span></td><td>{{ r.month.missed }}</td></tr>
+{% empty %}<tr><td colspan="6"><div class="empty"><p>No data yet.</p></div></td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

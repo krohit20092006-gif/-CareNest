@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/landing.css' %}">{% endblock %}
+{% block body %}
+<header class="nav-top">
+  {% include "partials/logo.html" %}
+  <nav class="links" id="navLinks">
+    <a href="#home">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <a class="btn btn-primary btn-sm mobile-only" href="/login/">Get Started</a>
+  </nav>
+  <a class="btn btn-primary btn-sm desk-only" href="/login/">Get Started <i data-lucide="arrow-right"></i></a>
+  <button class="burger" id="burger" aria-label="Menu"><i data-lucide="menu"></i></button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Never Miss<br>a <span class="green">Medicine Again.</span></h1>
+    <p>CareNest helps families manage medicines, reminders, adherence and emergency alerts — all in one simple platform.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="/login/">Get Started <i data-lucide="arrow-right"></i></a>
+      <a class="btn btn-outline" href="/login/"><i data-lucide="smartphone"></i> Login with Mobile</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="{% static 'images/hero-family.png' %}" alt="Happy family: grandparents, parents and child"></div>
+</section>
+
+<section class="strip" id="features">
+  <div><i data-lucide="pill"></i><b>Medicine<br>Reminders</b></div>
+  <div><i data-lucide="bar-chart-3"></i><b>Adherence<br>Tracking</b></div>
+  <div><i data-lucide="bell-ring"></i><b>SOS<br>Alerts</b></div>
+  <div><i data-lucide="users"></i><b>Family<br>Coordination</b></div>
+  <div><i data-lucide="shield-check"></i><b>Secure &amp;<br>Reliable</b></div>
+</section>
+
+<section class="sec" id="how">
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="card"><span class="step-n">1</span><h3>Login with your mobile</h3><p>Verify with a 6-digit OTP. No passwords to remember.</p></div>
+    <div class="card"><span class="step-n">2</span><h3>Add family and medicines</h3><p>The Family Head adds members, medicine photos, doses and timings.</p></div>
+    <div class="card"><span class="step-n">3</span><h3>Get reminded automatically</h3><p>Reminders repeat, and the Family Head is told if a dose is missed.</p></div>
+    <div class="card"><span class="step-n">4</span><h3>Track and stay safe</h3><p>See adherence reports, refill alerts and send SOS in one tap.</p></div>
+  </div>
+</section>
+
+<section class="sec alt" id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq">
+    <details><summary>Is CareNest free to use?</summary><p>This project build is free to run on your own computer.</p></details>
+    <details><summary>What happens if I miss a medicine?</summary><p>You get a reminder at the scheduled time, again after 2 minutes, and an urgent one after 2 more. Then the Family Head is notified.</p></details>
+    <details><summary>How does login work?</summary><p>Enter your mobile number and the OTP. In Demo Mode, the OTP is 123456.</p></details>
+    <details><summary>Is my family’s data private?</summary><p>Yes. Each family can only see its own records, and roles control what each person can do.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <h2>Contact</h2>
+  <form class="card contact" id="contactForm">
+    <div class="grid-2"><div class="field"><label for="cn">Name</label><input id="cn" class="input" required></div>
+    <div class="field"><label for="ce">Email</label><input id="ce" type="email" class="input" required></div></div>
+    <div class="field"><label for="cm">Message</label><textarea id="cm" rows="3" class="input" required></textarea></div>
+    <button class="btn btn-primary" type="submit">Send message</button>
+  </form>
+</section>
+
+<footer class="foot">
+  {% include "partials/logo.html" %}
+  <p>Family care, organized.</p>
+  <p class="small">© CareNest. All rights reserved.</p>
+</footer>
+{% endblock %}
+{% block js %}<script src="{% static 'js/landing.js' %}"></script>{% endblock %}

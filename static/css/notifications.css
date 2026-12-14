@@ -1,0 +1,11 @@
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs a{padding:8px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:500;transition:all .18s;box-shadow:0 3px 8px rgba(11,47,91,.05)}
+.tabs a:hover{border-color:var(--green-2);transform:translateY(-2px)}
+.tabs a.on{background:var(--grad-green);color:#fff;border-color:transparent;box-shadow:var(--shadow-btn)}
+.nrow{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:14px 10px;border-top:1px solid var(--line);border-radius:12px;transition:background .15s}.nrow:first-child{border:0}
+.nrow:hover{background:#f6fbf8}
+.nrow.unread{background:linear-gradient(90deg,var(--mint-2),transparent)}
+.nrow p{font-size:14px;color:var(--text)}.nrow small{color:var(--muted)}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--green-dark)}
+.ico.refill{background:#fff4dc;color:var(--amber)}.ico.sos,.ico.missed{background:#fdecea;color:var(--red)}
+.alert-card{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap;border-left:5px solid var(--red)}

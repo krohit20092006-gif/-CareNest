@@ -1,0 +1,45 @@
+{% extends "app_base.html" %}
+{% load static %}
+{% block pagecss %}<link rel="stylesheet" href="{% static 'css/medicines.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Medicines</h1><p>Every medicine, dose and schedule.</p></div>
+  {% if can_manage %}<button class="btn btn-primary" id="addMed"><i data-lucide="plus"></i>Add medicine</button>{% endif %}</div>
+<div class="med-grid">
+{% for m in meds %}
+  <div class="card med {% if not m.is_active %}off{% endif %}" data-id="{{ m.id }}" data-name="{{ m.name }}" data-dosage="{{ m.dosage }}" data-type="{{ m.medicine_type }}" data-patient="{{ m.patient_id }}" data-freq="{{ m.frequency }}" data-times="{{ m.times }}" data-weekdays="{{ m.weekdays }}" data-start="{{ m.start_date|date:'Y-m-d' }}" data-duration="{{ m.duration_days }}" data-instr="{{ m.instructions }}">
+    <img src="{{ m.image_url }}" alt="">
+    <div class="med-info"><h3>{{ m.name }} <small>{{ m.dosage }}</small></h3>
+      <p>{{ m.patient.name }} · {{ m.get_medicine_type_display }}</p>
+      <p><i data-lucide="clock-4"></i>{{ m.times }} · {{ m.get_frequency_display }}</p>
+      <p><i data-lucide="calendar"></i>{{ m.start_date|date:"d M" }} → {{ m.end_date|date:"d M Y" }}</p>
+      {% if m.instructions %}<p><i data-lucide="info"></i>{{ m.instructions }}</p>{% endif %}
+      <span class="pill {% if m.is_active %}pill-green{% else %}pill-grey{% endif %}">{% if m.is_active %}Active{% else %}Deactivated{% endif %}</span></div>
+    {% if can_manage %}<div class="med-actions"><button class="btn btn-ghost btn-sm" data-edit><i data-lucide="pencil"></i></button>
+      <button class="btn btn-ghost btn-sm" data-toggle title="{% if m.is_active %}Deactivate{% else %}Activate{% endif %}"><i data-lucide="power"></i></button>
+      <button class="btn btn-ghost btn-sm" data-del style="color:var(--red-dark)"><i data-lucide="trash-2"></i></button></div>{% endif %}
+  </div>
+{% empty %}<div class="card empty" style="grid-column:1/-1"><i data-lucide="pill"></i><p><b>No medicines yet.</b><br>{% if can_manage %}Click “Add medicine” to create the first one.{% else %}Your Family Head will add them.{% endif %}</p></div>{% endfor %}
+</div>
+
+{% if can_manage %}
+<div class="modal-back" id="medModal"><form class="modal" id="medForm" novalidate>
+  <h3 id="medTitle">Add medicine</h3><input type="hidden" id="medId">
+  <div class="grid-2"><div class="field"><label for="f_name">Medicine name</label><input class="input" id="f_name" name="name"></div>
+    <div class="field"><label for="f_dosage">Dosage</label><input class="input" id="f_dosage" name="dosage" placeholder="5 mg"></div></div>
+  <div class="grid-2"><div class="field"><label for="f_type">Medicine type</label><select class="input" id="f_type" name="medicine_type"><option value="tablet">Tablet</option><option value="capsule">Capsule</option><option value="syrup">Syrup</option><option value="injection">Injection</option><option value="drops">Drops</option><option value="other">Other</option></select></div>
+    <div class="field"><label for="f_patient">Patient</label><select class="input" id="f_patient" name="patient">{% for p in patients %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></div></div>
+  <div class="field"><label for="f_freq">Frequency</label><select class="input" id="f_freq" name="frequency"><option value="daily">Daily</option><option value="twice_daily">Twice daily</option><option value="custom">Custom multiple daily doses</option><option value="weekly">Weekly schedule</option></select></div>
+  <div class="field"><label>Dose times</label><div id="timeList"></div><button type="button" class="btn btn-ghost btn-sm" id="addTime" style="margin-top:6px"><i data-lucide="plus"></i>Add time</button></div>
+  <div class="field hide" id="wdBox"><label>Days of the week</label><div class="wd">{% for d in "MTWTFSS" %}<label><input type="checkbox" name="weekdays" value="{{ forloop.counter0 }}"><span>{{ d }}</span></label>{% endfor %}</div></div>
+  <div class="grid-2"><div class="field"><label for="f_start">Start date</label><input class="input" type="date" id="f_start" name="start_date"></div>
+    <div class="field"><label for="f_dur">Duration (days)</label><input class="input" type="number" min="1" max="3650" id="f_dur" name="duration_days" value="30"></div></div>
+  <p class="endcalc" id="endCalc"></p>
+  <div class="field"><label for="f_instr">Instructions</label><input class="input" id="f_instr" name="instructions" placeholder="After breakfast"></div>
+  <div class="field"><label for="f_photo">Medicine photo (optional)</label><input class="input" type="file" id="f_photo" name="photo" accept="image/png,image/jpeg,image/webp"></div>
+  <div class="form-error" id="medErr" role="alert"></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="medModal">Cancel</button><button class="btn btn-primary" id="medSave" type="submit">Save medicine</button></div>
+</form></div>
+{% endif %}
+<script>window.TODAY="{{ today|date:'Y-m-d' }}";</script>
+{% endblock %}
+{% block js %}<script src="{% static 'js/medicines.js' %}"></script>{% endblock %}

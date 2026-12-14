@@ -1,0 +1,8 @@
+.fam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.fam{position:relative;overflow:hidden}
+.fam::before{content:"";position:absolute;top:0;left:0;right:0;height:70px;background:linear-gradient(135deg,var(--mint-2),#dbeafb);z-index:0}
+.fam>*{position:relative;z-index:1}
+.fam-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}.fam-top h3{margin:0}.fam-top small{color:var(--muted)}
+.avatar.big{width:60px;height:60px;font-size:24px;border:3px solid #fff}
+.fam dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;margin-top:20px}.fam dt{color:var(--muted)}.fam dd{color:var(--navy);font-weight:500}
+.fam-actions{display:flex;gap:8px;margin-top:16px}

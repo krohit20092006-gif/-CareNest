@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}CareNest - Family care, organized.{% endblock %}</title>
+<link rel="icon" href="{% static 'logo/app-icon-light.png' %}">
+<link rel="manifest" href="{% static 'manifest.webmanifest' %}"><meta name="theme-color" content="#123b68">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+{% block css %}{% endblock %}
+<script src="{% static 'js/lucide.min.js' %}" defer></script>
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+{% block body %}{% endblock %}
+<div id="toasts"></div>
+<script>window.CSRF="{{ csrf_token }}";</script>
+<script src="{% static 'js/common.js' %}"></script>
+{% block js %}{% endblock %}
+</body>
+</html>

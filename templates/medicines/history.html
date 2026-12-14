@@ -1,0 +1,17 @@
+{% extends "app_base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Medicine History</h1><p>Every dose and how it was answered.</p></div></div>
+<form class="filters" method="get">
+  <div class="field"><label for="from">From</label><input class="input" type="date" id="from" name="from" value="{{ f.from }}"></div>
+  <div class="field"><label for="to">To</label><input class="input" type="date" id="to" name="to" value="{{ f.to }}"></div>
+  <div class="field"><label for="patient">Patient</label><select class="input" id="patient" name="patient"><option value="">All</option>{% for p in patients %}<option value="{{ p.id }}" {% if f.patient == p.id|stringformat:"s" %}selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="status">Status</label><select class="input" id="status" name="status"><option value="">All</option>
+    <option value="taken" {% if f.status == 'taken' %}selected{% endif %}>Taken</option><option value="not_taken" {% if f.status == 'not_taken' %}selected{% endif %}>Not Taken</option><option value="missed" {% if f.status == 'missed' %}selected{% endif %}>Missed</option><option value="pending" {% if f.status == 'pending' %}selected{% endif %}>Pending</option></select></div>
+  <button class="btn btn-primary" type="submit"><i data-lucide="filter"></i>Apply</button><a class="btn btn-ghost" href="/history/">Clear</a>
+</form>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Medicine</th><th>Patient</th><th>Scheduled</th><th>Response</th><th>Response time</th></tr></thead><tbody>
+{% for l in logs %}<tr><td>{{ l.scheduled_at|date:"d M Y" }}</td><td><b>{{ l.medicine.name }}</b> {{ l.medicine.dosage }}</td><td>{{ l.patient.name }}</td><td>{{ l.scheduled_at|time:"g:i A" }}</td>
+<td><span class="pill {% if l.response == 'taken' %}pill-green{% elif l.response == 'pending' %}pill-amber{% else %}pill-red{% endif %}">{{ l.get_response_display }}</span></td><td>{{ l.responded_at|date:"g:i A"|default:"—" }}</td></tr>
+{% empty %}<tr><td colspan="6"><div class="empty"><i data-lucide="history"></i><p>No history found for these filters.</p></div></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

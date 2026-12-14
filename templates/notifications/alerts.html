@@ -1,0 +1,12 @@
+{% extends "app_base.html" %}
+{% load static %}
+{% block pagecss %}<link rel="stylesheet" href="{% static 'css/notifications.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Emergency Alerts</h1><p>SOS alerts sent by your family.</p></div></div>
+{% for a in alerts %}
+<div class="card alert-card"><div><b style="color:var(--navy);font-size:17px">{{ a.name }}</b> <span class="pill {% if a.status == 'active' %}pill-red{% else %}pill-green{% endif %}">{{ a.status|title }}</span>
+  <p style="color:var(--muted);font-size:13px">{{ a.created_at|date:"d M Y, g:i A" }}{% if a.latitude %} · <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q={{ a.latitude }},{{ a.longitude }}">View location</a>{% endif %}</p></div>
+  {% if a.status == 'active' and can_manage %}<button class="btn btn-primary btn-sm" data-resolve="{{ a.id }}">Mark resolved</button>{% endif %}</div>
+{% empty %}<div class="card empty"><i data-lucide="shield-check"></i><p>No emergency alerts. Everyone is safe.</p></div>{% endfor %}
+{% endblock %}
+{% block js %}<script>document.querySelectorAll('[data-resolve]').forEach(b=>b.onclick=async()=>{const d=await CN.api('/api/sos/'+b.dataset.resolve+'/resolve/');if(d.ok)location.reload();else CN.toast(d.error,'error')});</script>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "app_base.html" %}
+{% load static %}
+{% block pagecss %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p>Security and preferences.</p></div></div>
+<div class="card"><h3>Preferences</h3><div class="set-list">
+  <div class="set-row"><div><b>Large text</b><p class="muted">Easier reading for everyone.</p></div><input type="checkbox" id="bigText" style="width:22px;height:22px"></div>
+  <div class="set-row"><div><b>Reminder sound</b><p class="muted">Play a beep when a new reminder arrives.</p></div><input type="checkbox" id="sound" style="width:22px;height:22px"></div></div></div>
+<div class="card" style="margin-top:16px"><h3>Security</h3><p class="muted">Login uses a one-time password sent to your mobile. Sign out on shared devices.</p>
+  <form method="post" action="/logout/" style="margin:12px 0">{% csrf_token %}<button class="btn btn-danger" type="submit"><i data-lucide="log-out"></i>Logout</button></form>
+  <h4 style="margin:12px 0 6px">Recent activity</h4>{% for l in logs %}<p class="muted">{{ l.created_at|date:"d M, g:i A" }} — {{ l.action }}</p>{% empty %}<p class="muted">No activity yet.</p>{% endfor %}</div>
+{% endblock %}
+{% block js %}<script>
+bigText.checked=localStorage.cnBig==='1';sound.checked=localStorage.cnSound==='1';
+bigText.onchange=()=>{localStorage.cnBig=bigText.checked?'1':'0';document.documentElement.style.fontSize=bigText.checked?'18px':'';CN.toast('Saved.','','Settings')};
+sound.onchange=()=>{localStorage.cnSound=sound.checked?'1':'0';CN.toast('Saved.','','Settings')};
+</script>{% endblock %}

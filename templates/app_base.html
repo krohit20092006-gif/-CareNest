@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+{% block bodyclass %}app{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/app.css' %}"><link rel="stylesheet" href="{% static 'css/dose-overlay.css' %}">{% block pagecss %}{% endblock %}{% endblock %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    {% include "partials/logo.html" %}
+    <nav class="nav">
+      <a href="/dashboard/" class="{% if nav == 'dashboard' %}active{% endif %}"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+      {% if admin_ui %}
+        <a href="/family/" class="{% if nav == 'family' %}active{% endif %}"><i data-lucide="users"></i>Family</a>
+        <a href="/medicines/" class="{% if nav == 'medicines' %}active{% endif %}"><i data-lucide="pill"></i>Medicines</a>
+        <a href="/adherence/" class="{% if nav == 'adherence' %}active{% endif %}"><i data-lucide="line-chart"></i>Adherence</a>
+        <a href="/refills/" class="{% if nav == 'refills' %}active{% endif %}"><i data-lucide="refresh-cw"></i>Refills</a>
+        <a href="/alerts/" class="{% if nav == 'alerts' %}active{% endif %}"><i data-lucide="siren"></i>Alerts</a>
+        <a href="/notifications/" class="{% if nav == 'notifications' %}active{% endif %}"><i data-lucide="bell"></i>Notifications<span class="badge hide" data-unread></span></a>
+        <a href="/reports/" class="{% if nav == 'reports' %}active{% endif %}"><i data-lucide="file-bar-chart"></i>Reports</a>
+        <a href="/profile/" class="{% if nav == 'profile' %}active{% endif %}"><i data-lucide="user"></i>Profile</a>
+        <a href="/settings/" class="{% if nav == 'settings' %}active{% endif %}"><i data-lucide="settings"></i>Settings</a>
+      {% else %}
+        <a href="/medicines/" class="{% if nav == 'medicines' %}active{% endif %}"><i data-lucide="pill"></i>Medicines</a>
+        <a href="/history/" class="{% if nav == 'history' %}active{% endif %}"><i data-lucide="history"></i>History</a>
+        <a href="/notifications/" class="{% if nav == 'notifications' %}active{% endif %}"><i data-lucide="bell"></i>Notifications<span class="badge hide" data-unread></span></a>
+        <a href="/sos/" class="{% if nav == 'sos' %}active{% endif %}"><i data-lucide="heart-pulse"></i>SOS</a>
+        <a href="/profile/" class="{% if nav == 'profile' %}active{% endif %}"><i data-lucide="user"></i>Profile</a>
+        <a href="/settings/" class="{% if nav == 'settings' %}active{% endif %}"><i data-lucide="settings"></i>Settings</a>
+      {% endif %}
+      <form method="post" action="/logout/">{% csrf_token %}<button type="submit" class="logout-btn"><i data-lucide="log-out"></i>Logout</button></form>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <div class="welcome">{% if admin_ui %}<i data-lucide="crown" style="color:#f5a623"></i><span>Welcome, {{ profile.role_label }}</span>{% else %}<span>{{ profile.full_name }}</span>{% endif %}</div>
+      <div class="spacer"></div>
+      <button type="button" class="btn btn-ghost" id="enablePush" style="margin-right:10px">Enable phone alerts</button>
+      <a class="bell" href="/notifications/" aria-label="Notifications" id="bellCount"><i data-lucide="bell"></i><span class="badge hide" data-unread></span></a>
+      <div class="userchip">
+        {% if profile.photo %}<img class="avatar" src="{{ profile.photo.url }}" alt="">{% else %}<span class="avatar">{{ profile.full_name|slice:":1" }}</span>{% endif %}
+        <div><b>{{ profile.full_name }}</b><small>{{ profile.role_label }}</small></div>
+      </div>
+    </header>
+    <main class="content">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'js/push.js' %}"></script><script src="{% static 'js/dose-overlay.js' %}"></script>{% endblock %}

@@ -1,0 +1,195 @@
+
+{% extends "app_base.html" %}
+{% load static %}
+
+{% block pagecss %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <div>
+        <h1>{{ greeting }}, {{ profile.full_name }}</h1>
+        <p>Here is how your family is doing today.</p>
+    </div>
+</div>
+
+<section class="stats">
+
+    <div class="stat">
+        <i data-lucide="users" class="c-blue"></i>
+        <b>{{ stats.members }}</b>
+        <span>Family Members</span>
+    </div>
+
+    <div class="stat">
+        <i data-lucide="pill" class="c-green"></i>
+        <b>{{ stats.today }}</b>
+        <span>Medicines Today</span>
+    </div>
+
+    <div class="stat">
+        <i data-lucide="check-circle-2" class="c-green"></i>
+        <b>{{ stats.taken }}</b>
+        <span>Taken</span>
+    </div>
+
+    <div class="stat">
+        <i data-lucide="x-circle" class="c-red"></i>
+        <b>{{ stats.missed }}</b>
+        <span>Missed</span>
+    </div>
+
+    <div class="stat">
+        <i data-lucide="clock-4" class="c-amber"></i>
+        <b>{{ stats.pending }}</b>
+        <span>Pending</span>
+    </div>
+
+    <div class="stat">
+        <i data-lucide="refresh-cw" class="c-amber"></i>
+        <b>{{ stats.refills }}</b>
+        <span>Refill Alerts</span>
+    </div>
+
+    <div class="stat">
+        <i data-lucide="siren" class="c-red"></i>
+        <b>{{ stats.sos }}</b>
+        <span>Emergency Alerts</span>
+    </div>
+
+</section>
+
+<section class="dash-grid">
+
+    <div class="card">
+        <h3>Medicine Adherence</h3>
+
+        <div class="ring-wrap">
+            <div class="ring" style="--p:{{ month.compliance }}">
+                <div>
+                    <b>{{ month.compliance }}%</b>
+                    <small>This Month</small>
+                </div>
+            </div>
+
+            <p class="ring-cap">
+                <b>{{ month.taken }} / {{ month.due }}</b> Taken
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="head-row">
+            <h3>Weekly Report</h3>
+            <span class="legend">
+                <i class="dot g"></i>Taken
+                <i class="dot r"></i>Missed
+            </span>
+        </div>
+
+        <canvas id="weekChart" height="190"></canvas>
+    </div>
+
+    <div class="card">
+        <div class="head-row">
+            <h3>Monthly Compliance</h3>
+        </div>
+
+        <canvas id="trendChart" height="190"></canvas>
+    </div>
+
+    <div class="card">
+        <div class="head-row">
+            <h3>Family Members</h3>
+            <a class="link" href="/family/">Manage</a>
+        </div>
+
+        {% for m in members %}
+            <div class="mem">
+                <span class="avatar">
+                    {% if m.photo %}
+                        <img class="avatar" src="{{ m.photo.url }}" alt="">
+                    {% else %}
+                        {{ m.name|slice:":1" }}
+                    {% endif %}
+                </span>
+
+                <div>
+                    <b>{{ m.name }}</b>
+                    <small>
+                        {{ m.relationship }} · {{ m.get_role_display }}
+                    </small>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <div class="head-row">
+            <h3>Notifications</h3>
+            <a class="link" href="/notifications/">View All</a>
+        </div>
+
+        {% for n in notes %}
+            <div class="note {{ n.category }}">
+                <i data-lucide="{% if n.category == 'refill' %}triangle-alert{% elif n.category == 'sos' %}siren{% elif n.category == 'missed' %}x-circle{% else %}pill{% endif %}"></i>
+
+                <div>
+                    <b>{{ n.title }}</b>
+                    <p>{{ n.message }}</p>
+                </div>
+
+                <small>{{ n.created_at|timesince }} ago</small>
+            </div>
+
+        {% empty %}
+            <div class="empty">
+                <i data-lucide="bell"></i>
+                <p>No notifications yet.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h3>Quick Actions</h3>
+
+        <div class="quick">
+
+            {% if can_manage %}
+                <a class="btn btn-primary" href="/medicines/?add=1">
+                    <i data-lucide="plus"></i>
+                    Add Medicine
+                </a>
+
+                <a class="btn btn-outline" href="/family/?add=1">
+                    <i data-lucide="user-plus"></i>
+                    Add Family Member
+                </a>
+            {% endif %}
+
+            <a class="btn btn-ghost" href="/adherence/">
+                <i data-lucide="line-chart"></i>
+                Adherence Reports
+            </a>
+
+            <a class="btn btn-ghost" href="/history/">
+                <i data-lucide="history"></i>
+                Medicine History
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block js %}
+    {{ block.super }}
+
+    <script src="/static/js/chart.umd.js"></script>
+    <script src="{% static 'js/admin.js' %}"></script>
+{% endblock %}

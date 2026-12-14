@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Verify OTP - CareNest{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+{% block bodyclass %}auth{% endblock %}
+{% block body %}
+<div class="auth-card">
+  <div class="auth-logo"><img src="{% static 'logo/logo-mark.png' %}" alt="CareNest logo"><span class="logo-word">Care<b>Nest</b></span><small>Family care, organized.</small></div>
+  <h1>Enter 6-Digit OTP</h1>
+  <p class="sub">Sent to +91 <span id="num" data-mobile="{{ mobile }}">{{ mobile }}</span></p>
+  <div class="otp-boxes" id="boxes">
+    {% for i in "012345" %}<input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit {{ forloop.counter }}">{% endfor %}
+  </div>
+  <div class="form-error" id="err" role="alert"></div>
+  <button class="btn btn-primary btn-lg" id="verifyBtn" style="width:100%">Verify OTP</button>
+  <div class="timer"><i data-lucide="timer" style="color:var(--red);width:18px"></i><span id="timerText">OTP expires in <b id="count">02:00</b></span></div>
+  <div class="row-btns">
+    <button class="btn btn-ghost btn-sm" id="resendBtn" disabled>Resend OTP</button>
+    <a class="btn btn-ghost btn-sm" href="/login/">Change Mobile Number</a>
+  </div>
+  {% if DEMO_MODE %}<div class="demo"><i data-lucide="info"></i> Demo Mode: OTP is 123456</div>{% endif %}
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'js/otp.js' %}"></script>{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "app_base.html" %}
+{% load static %}
+{% block pagecss %}<link rel="stylesheet" href="{% static 'css/patient.css' %}">{% endblock %}
+{% block content %}
+<div class="hello">
+  <div><h1>{{ greeting }}, {{ first_name }}! 👋</h1><p>Take care of your health today.</p></div>
+  <button class="sos-big" data-sos><i data-lucide="phone-call"></i> SOS</button>
+</div>
+<h2 class="sec-title">Today's Medicines</h2>
+<div id="doses">
+{% for d in doses %}
+  <article class="dose {{ d.response }}" data-id="{{ d.id }}">
+    <img class="dose-img" src="{{ d.medicine.image_url }}" alt="{{ d.medicine.name }}">
+    <div class="dose-body">
+      <div class="dose-top"><h3>{{ d.medicine.name }}</h3>
+        <span class="pill {% if d.response == 'taken' %}pill-green{% elif d.response == 'pending' %}pill-green{% else %}pill-red{% endif %}">
+          {% if d.response == 'pending' %}<i data-lucide="check-circle-2"></i>Pending{% elif d.response == 'taken' %}<i data-lucide="check"></i>Taken{% elif d.response == 'not_taken' %}Not Taken{% else %}Missed{% endif %}</span></div>
+      <p class="dosage">{{ d.medicine.dosage }}</p>
+      <p class="meta"><i data-lucide="clock-4"></i>{{ d.scheduled_at|time:"g:i A" }}</p>
+      {% if d.medicine.instructions %}<p class="meta"><i data-lucide="info"></i>{{ d.medicine.instructions }}</p>{% endif %}
+    </div>
+    {% if d.response == 'pending' %}
+    <div class="dose-actions">
+      <button class="btn btn-primary btn-lg" data-resp="taken"><i data-lucide="check-circle-2"></i> YES – Taken</button>
+      <button class="btn btn-danger btn-lg" data-resp="not_taken"><i data-lucide="x"></i> NO – Not Taken</button>
+    </div>{% endif %}
+  </article>
+{% empty %}
+  <div class="card empty"><i data-lucide="pill"></i><p><b>No medicines scheduled for today.</b><br>Your Family Head can add medicines for you.</p></div>
+{% endfor %}
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'js/patient.js' %}"></script>{% endblock %}

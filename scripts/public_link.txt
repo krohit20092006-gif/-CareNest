@@ -1,0 +1,8 @@
+SHOW YOUR WEBSITE TO OTHERS WITH A LINK (optional, for your examiner)
+1. Keep CareNest running (setup.bat / start.bat).
+2. Install Cloudflare Tunnel:  winget install Cloudflare.cloudflared
+3. In a NEW terminal run:      cloudflared tunnel --url http://127.0.0.1:8000
+4. It prints a link like https://random-words.trycloudflare.com - open it in any browser or phone.
+5. Add that host to .env:  DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost,random-words.trycloudflare.com  (then restart)
+   and add:                CSRF_TRUSTED_ORIGINS is read from DJANGO_CSRF_ORIGINS=https://random-words.trycloudflare.com
+The link works only while your computer and CareNest are running.

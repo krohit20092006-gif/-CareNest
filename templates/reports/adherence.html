@@ -1,0 +1,17 @@
+{% extends "app_base.html" %}
+{% load static %}
+{% block pagecss %}<link rel="stylesheet" href="{% static 'css/reports.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Adherence Reports</h1><p>Built from your real dose records.</p></div>
+  <div class="filters" style="margin:0"><select class="input" id="range"><option value="day">Today</option><option value="week" selected>Last 7 days</option><option value="month">Last 30 days</option></select>
+  <select class="input" id="patientSel"><option value="">All patients</option>{% for p in patients %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></div></div>
+<div class="sum">
+  <div class="card ringcard"><div class="ring" id="ring" style="--p:0"><div><b id="pct">0%</b><small>Compliance</small></div></div></div>
+  <div class="stat"><b id="sTotal">0</b><span>Total scheduled</span></div><div class="stat"><b id="sTaken">0</b><span>Taken</span></div>
+  <div class="stat"><b id="sMissed">0</b><span>Missed</span></div><div class="stat"><b id="sPending">0</b><span>Pending</span></div>
+</div>
+<div class="charts"><div class="card"><h3 id="barTitle">Daily adherence</h3><canvas id="bar" height="150"></canvas></div>
+<div class="card"><h3>Monthly compliance trend</h3><canvas id="trend" height="150"></canvas></div></div>
+<p class="note-s">Compliance % = Taken doses ÷ Doses already due × 100. Future doses are never counted as missed.</p>
+{% endblock %}
+{% block js %}<script src="/static/js/chart.umd.js"></script><script src="{% static 'js/reports.js' %}"></script>{% endblock %}

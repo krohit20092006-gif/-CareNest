@@ -1,0 +1,15 @@
+{% extends "app_base.html" %}
+{% load static %}
+{% block pagecss %}<link rel="stylesheet" href="{% static 'css/notifications.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Notifications</h1><p>Reminders, alerts and updates.</p></div><button class="btn btn-outline" id="readAll"><i data-lucide="check-check"></i>Mark all as read</button></div>
+<div class="tabs"><a href="/notifications/" class="{% if not current %}on{% endif %}">All</a>{% for k,v in categories %}<a href="?category={{ k }}" class="{% if current == k %}on{% endif %}">{{ v }}</a>{% endfor %}</div>
+<div class="card" style="padding:6px 20px">
+{% for n in items %}
+<div class="nrow {% if not n.is_read %}unread{% endif %}" data-id="{{ n.id }}"><span class="ico {{ n.category }}"><i data-lucide="{% if n.category == 'refill' %}triangle-alert{% elif n.category == 'sos' %}siren{% elif n.category == 'missed' %}x-circle{% elif n.category == 'invitation' %}user-plus{% elif n.category == 'security' %}shield{% else %}pill{% endif %}"></i></span>
+  <div><b>{{ n.title }}</b><p>{{ n.message }}</p><small>{{ n.get_category_display }} · {{ n.created_at|timesince }} ago</small></div>
+  {% if not n.is_read %}<button class="btn btn-ghost btn-sm" data-read>Mark as read</button>{% endif %}</div>
+{% empty %}<div class="empty"><i data-lucide="bell"></i><p>You're all caught up.</p></div>{% endfor %}
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'js/notifications.js' %}"></script>{% endblock %}
